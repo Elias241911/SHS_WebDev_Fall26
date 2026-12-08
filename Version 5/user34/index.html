@@ -16,6 +16,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="SHS WebDev Version 5.0 - Index Bootstrap Examples">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+
     <!-- CSS -->
     <!-- Bootstrap -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
@@ -79,6 +81,12 @@ a.skip-main:focus,a.skip-main:active {
     font-size: 1.2em;
     z-index: 999;
 }
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-color-type: var(--bs-table-striped-color);
+  --bs-table-bg-type: rgba(0, 0, 255, 0.3)
+}
+
     </style>
 
     <body>
@@ -188,21 +196,54 @@ a.skip-main:focus,a.skip-main:active {
             </div>
 
             <!---------Table-Striped------------------------------------------->
-             <p tabindex="0"
-            <div class="container mt-3" name="table-striped">
-            </div>
+            <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Games</th>
+                    <th>Game name</th>
+                    <th>Platform</th>
+                    <th>Release Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Minecraft</td>
+                    <td>PC</td>
+                    <td>11/18/2011</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Spiderman 2 </td>
+                    <td>PlayStation 5</td>
+                    <td>10/20/2023</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Zelda breath of the wild</td>
+                    <td>Nintendo Switch</td>
+                    <td>03/03/2017</td>
+                </tr>
+            </tbody>
+        </table>
 
             <!---------List-Group---------------------------------------------->
-             <p tabindex="0"
-            <div class="container mt-3" name="list-group">
-            </div>
+                        <div class="list-group">
+    <a href="#" class="list-group-item list-group-item-action active">
+        <i class="fa fa-home"></i> Where to buy games
+    <a href="https://www.minecraft.net/en-us" class="list-group-item list-group-item-action">
+        <i class="fa fa-cube"></i> Minecraft <span class="badge bg-secondary badge-pill badge-primary pull-right active">08</span>
+    </a>
+    <a href="https://www.playstation.com/en-us/games/marvels-spider-man-2/?srsltid=AY6E9621psA8A31vlEeF-uEWMBrtuTo1DnmAoAGcyHaFdw6_WZiICN3U" target="_blank" class="list-group-item list-group-item-action">
+       <i class="fa fa-spider"></i> Spiderman 2 <span class="badge bg-secondary badge-pill badge-primary pull-right active">13</span>
+    </a>
+    <a href="https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/" target="_blank" class="list-group-item list-group-item-action">
+       <i class="fa fa-compass"></i>  Zelda Breath of the Wild <span class="badge bg-secondary badge-pill badge-primary pull-right">12</span>
+    </a>
+</div>
 
             <!---------Form Button--------------------------------------------->
-             <p tabindex="0"
-            <div class="container mt-3 vstack" name="form-button">
-            </div>
-        </main>
-
+            <a href="form.html" class="btn btn-success btn-lg" role="button" aria-pressed="true">Form Page</a>
         <!---------------------------------- Begin the footer ------------------------------------->
         <footer>  <p tabindex="0"
             <span class="title">This is not a good webpage</span>
