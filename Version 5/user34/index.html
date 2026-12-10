@@ -92,43 +92,88 @@ a.skip-main:focus,a.skip-main:active {
     <body>
         <a class="skip-main" tabindex="0" href="#main">Skip to main content</a>
         <!---------------------------------- Begin the nav-bar ----------------------------------->
-        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
-            <div class="container-fluid">
-                <a href="http://shakonet.isd720.com" class="navbar-brand">WebDev</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+       <!-- Navbar-->
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid justify-content-between">
+    <!-- Left elements -->
+    <div class="d-flex">
+      <!-- Brand -->
+      <a class="navbar-brand me-2 mb-1 d-flex align-items-center" href="#">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJys0Dlv98-M4CytZAdiNycUeZf93HyS-ADrmtK7JoKA&s=10"
+          height="20"
+          alt="Gaming icon"
+          loading="lazy"
+          style="margin-top: 2px;"
+        />
+      </a>
 
-                <div class="collapse navbar-collapse" id="collapsibleNavbar">
-                    <ul class="navbar-nav me-auto">
-                        <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Edit These Items in your NavBar ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
-                        <li class="nav-item">
-                            <a href="#" class="nav-link active">Home</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                              Link
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li><p> <a href="https://docs.google.com/forms/d/e/1FAIpQLSe3yZ842O7tXs3JF1Z94YDr3gks0Bh4Tu5KusuAcnONG_Wlog/viewform?usp=publish-editor">Leave a review!</a></li>
-                                <li><p> <a href="https://dubdoo.com/">GAMING SITE 1!!</a></li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li><p> <a href="https://www.coolmathgames.com//">GAMING SITE 2!!</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a href="mailto:sample@gmail.com?Subject=Hello" class="nav-link disabled" tabindex="-1">Contact</a>
-                        </li>
-                        <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Edit These Items in your NavBar ↑↑↑↑↑↑↑↑↑↑↑↑↑↑-->
-                    </ul>
-                    <form class="d-flex">
-                        <button class="btn btn-primary" type="button">Login</button>
-                    </form>
-                </div>
-            </div>
-        </nav>
+      <ul class="navbar-nav flex-row">
+        <li class="nav-item me-3 me-lg-1">
+          <a class="nav-link d-sm-flex align-items-sm-center" href="#">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkndVdoymxmIOZlTjUw9Qog2S4PqrnvZqEPMcfVs2TzQ&s=10"
+              class="rounded-circle"
+              height="32"
+              alt="Minecraft icon"
+              loading="lazy"
+            />
+            <strong class="d-none d-sm-block ms-1">Minecraft</strong>
+          </a>
+        </li>
+      </ul>
+
+    <!-- Center elements -->
+    <ul class="navbar-nav flex-row d-none d-md-flex">
+      <li class="nav-item me-3 me-lg-1 active">
+        <a class="nav-link" href="#">
+          <span><i class="fas fa-home fa-lg"></i></span>
+          <span class="badge rounded-pill badge-notification bg-danger">Check notifications or else (+1000000)</span>
+        </a>
+      </li>
+      
+     <li class="nav-item dropdown me-3 me-lg-1">
+  <a
+    class="nav-link dropdown-toggle"
+    href="#"
+    id="flagDropdown"
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+  >
+    <span><i class="fas fa-flag fa-lg"></i></span>
+  </a>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="flagDropdown">
+    <li><a class="dropdown-item" href="#">Notice 1 </a></li>
+    <li><a class="dropdown-item" href="#">Notice 2</a></li>
+    <li><a class="dropdown-item" href="#">Notice 3</a></li>
+  </ul>
+</li>
+
+      <li class="nav-item me-3 me-lg-1">
+        <a class="nav-link" href="#">
+         <span><i class="fas fa-comment fa-lg"></i></span>
+        </a>
+      </li>
+
+      <li class="nav-item me-3 me-lg-1">
+        <a class="nav-link" href="#">
+          <span><i class="fas fa-shopping-bag fa-lg"></i></span>
+        </a>
+      </li>
+
+      <li class="nav-item me-3 me-lg-1">
+        <a class="nav-link" href="#">
+          <span><i class="fas fa-users fa-lg"></i></span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Center elements -->
+
+    <!-- Right elements -->
+    </div>
+</nav>
+<!-- Navbar -->
         <!---------------------------------- End the nav-bar ------------------------------------->
         <!---------Jumbotron---------------------------------------------->
         <header class="p-5 bg-primary-subtle text-black" name="Jumbotron">
