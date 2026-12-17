@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elias's static website ツ</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=2">
+
+<link rel="stylesheet" href="CSS/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+    }
+
+    .site-footer p {
+      font-size: 0.9rem;
+    }
+
+    main {
+      width: min(100% - 2rem, 800px);
+      margin: 2rem auto;
+      position: relative;
+      left: 24px;
+    }
+
+    .nav-actions a[data-tooltip] {
+      position: relative;
+    }
+
+    .nav-actions a[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+      background: #222;
+      color: #fff;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .nav-actions a[data-tooltip]:hover::after,
+    .nav-actions a[data-tooltip]:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .disaster-menu { position: relative; }
+    .disaster-menu-button { appearance: none; }
+    .disaster-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      min-width: 150px;
+      padding: 0.4rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 30;
+    }
+    .disaster-menu.is-open .disaster-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .disaster-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .disaster-dropdown a:hover,
+    .disaster-dropdown a:focus-visible { background: #334155; outline: none; }
+    .disaster-dropdown .material-symbols-outlined { font-size: 20px; }
+
+  </style>
+</head>
+
+<body>
+
+ <nav class="navbar" id="main-navbar">
+      <a href="index.html" style="font-size: 24px; color: rgb(0, 170, 255); text-decoration: none;">Elias website</a>
+
+
+    <div class="nav-actions">
+
+      <a href="tornado.html" class="login-btn tornado-link" aria-label="Tornado" data-tooltip="tornado">
+        <span class="material-symbols-outlined">tornado</span>
+      </a>
+
+      <a href="earthquake.html" class="login-btn earthquake-link" aria-label="Earthquake" data-tooltip="earthquake">
+        <span class="material-symbols-outlined">earthquake</span>
+      </a>
+
+       <a href="flood.html" class="login-btn flood-link" aria-label="Flood" data-tooltip="flood">
+        <span class="material-symbols-outlined">flood</span>
+      </a>
+
+      <div class="disaster-menu" id="disaster-menu">
+        <button class="login-btn disaster-menu-button tornado-flashcards-link" type="button" id="disaster-menu-button" aria-label="Flashcards" aria-expanded="false" aria-controls="disaster-dropdown" data-tooltip="Flashcards" onclick="toggleDisasterMenu()">
+          <span class="material-symbols-outlined">style</span>
+        </button>
+        <div class="disaster-dropdown" id="disaster-dropdown">
+          <a href="tornado_flashcards.html"><span class="material-symbols-outlined">tornado</span><span>Tornado</span></a>
+          <a href="earthquake_flashcards.html"><span class="material-symbols-outlined">earthquake</span><span>Earthquake</span></a>
+          <a href="flood_flashcards.html"><span class="material-symbols-outlined">flood</span><span>Flood</span></a>
+        </div>
+      </div>
+
+
+      <button class="login-btn" onclick="showLogin()">
+        <svg width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Login</span>
+      </button>
+
+    </div>
+  </nav>
+  <div id="login-overlay" class="login-overlay" onclick="closeLogin()" aria-hidden="true"></div>
+
+  <aside id="login-screen" class="login-drawer" aria-hidden="true" tabindex="-1">
+    <div class="login-drawer-header">
+      <h2>Sign In</h2>
+      <button class="close-login-btn" type="button" onclick="closeLogin()" aria-label="Close login">&times;</button>
+    </div>
+
+    <form id="login-form" onsubmit="handleConfirm(event)">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="confirm-btn">Confirm</button>
+    </form>
+
+    <div id="confirm-screen" class="hidden" aria-hidden="true" tabindex="-1">
+      <div class="success-badge">Confirmed</div>
+      <h2>Login Confirmed</h2>
+      <p>You have been successfully logged in.</p>
+    </div>
+  </aside>
+
+<main id="home-screen">
+    <article>
+      
+      <header>
+        <h1>Tornados</h1>
+      </header>
+
+      <p>Tornadoes are powerful rotating columns of air that extend from thunderstorms to the ground. They can form quickly and vary greatly in size, strength, and duration. The strongest tornadoes may produce winds exceeding 200 miles per hour and cause severe destruction. Tornadoes are most common in areas where warm, moist air meets cool, dry air, including parts of the United States known as Tornado Alley. Meteorologists use radar, storm reports, and warning systems to help predict when tornadoes may occur. Knowing what to do during a tornado warning can help people stay safe.</p>
+
+      <!-- Main Body Sections -->
+      <section>
+        <h2>Tornadoes rating scale</h2>
+        <p>The Enhanced Fujita (EF) scale rates tornado damage from EF0 to EF5. EF0 tornadoes are the weakest and cause light damage, while EF1 tornadoes cause moderate damage. EF2 tornadoes are strong and can tear roofs from homes and destroy mobile homes. EF3 tornadoes are severe and may destroy well-built homes and overturn large objects. EF4 tornadoes are devastating and can level well-built houses, while EF5 tornadoes are the strongest and can destroy even strongly built structures.</p>
+        
+        <figure>
+          <img src="https://s7d2.scene7.com/is/image/TWCNews/EF_Scale" width="300" height="300" alt="Descriptive text for accessibility" style="display: block; margin: 0 auto;">
+          <figcaption style="text-align: center;">Enhanced Fujita (EF) Scale</figcaption>
+        </figure>
+      </section>
+
+      <section id="tornado-safety">
+        <h2>Tornado safety</h2>
+        <p>When a tornado warning is issued, move immediately to an interior room on the lowest level of a sturdy building. Stay away from windows, cover your head, and protect yourself from flying debris with a mattress, blanket, or sturdy table.</p>
+
+        <h3>Before a storm arrives</h3>
+        <p>Prepare an emergency kit with water, flashlights, batteries, a battery-powered weather radio, medications, and sturdy shoes. Choose a safe shelter in advance, because tornadoes can develop faster than a person can travel to a distant location.</p>
+
+        <h3>Recognizing warning signs</h3>
+        <p>Large hail, a loud roaring sound, a dark or greenish sky, rotating cloud bases, and rapidly changing winds may indicate a dangerous storm. These signs do not confirm that a tornado is present, so follow alerts from local weather officials and take shelter during a warning.</p>
+      </section>
+
+    </article>
+  </main>
+
+<script>
+  function showLogin() {
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('confirm-screen').classList.add('hidden');
+    document.getElementById('confirm-screen').setAttribute('aria-hidden', 'true');
+
+    document.getElementById('login-overlay').classList.add('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'false');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.focus();
+  }
+
+  function closeLogin() {
+    document.getElementById('login-overlay').classList.remove('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'true');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  function toggleDisasterMenu() {
+    const menu = document.getElementById('disaster-menu');
+    const button = document.getElementById('disaster-menu-button');
+    const isOpen = menu.classList.toggle('is-open');
+    button.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  document.addEventListener('click', (event) => {
+    const menu = document.getElementById('disaster-menu');
+    if (!menu.contains(event.target)) {
+      menu.classList.remove('is-open');
+      document.getElementById('disaster-menu-button').setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  function handleConfirm(event) {
+    event.preventDefault();
+
+    document.getElementById('login-form').classList.add('hidden');
+    const confirmation = document.getElementById('confirm-screen');
+    confirmation.setAttribute('aria-hidden', 'false');
+    confirmation.classList.remove('hidden');
+    confirmation.focus();
+  }
+
+  if (new URLSearchParams(window.location.search).get('login') === 'true') {
+    showLogin();
+  }
+</script>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Elias's Natural Disaster Information Website.</p>
+  </footer>
+
+</body>
+</html>

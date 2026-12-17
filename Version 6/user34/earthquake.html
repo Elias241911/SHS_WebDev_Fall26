@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elias's static website ツ</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=2">
+  
+<link rel="stylesheet" href="CSS/style.css">
+
+  <!-- Google Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+    }
+
+    .site-footer p {
+      font-size: 0.9rem;
+    }
+
+     .nav-actions a[data-tooltip] {
+      position: relative;
+    }
+
+    .nav-actions a[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+      background: #222;
+      color: #fff;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .nav-actions a[data-tooltip]:hover::after,
+    .nav-actions a[data-tooltip]:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .disaster-menu { position: relative; }
+    .disaster-menu-button { appearance: none; }
+    .disaster-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      min-width: 150px;
+      padding: 0.4rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 30;
+    }
+    .disaster-menu.is-open .disaster-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .disaster-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .disaster-dropdown a:hover,
+    .disaster-dropdown a:focus-visible { background: #334155; outline: none; }
+    .disaster-dropdown .material-symbols-outlined { font-size: 20px; }
+
+    main {
+      width: min(100% - 2rem, 800px);
+      margin: 2rem auto;
+    }
+
+    main section {
+      margin-top: 2rem;
+    }
+
+    main h1,
+    main h2,
+    main h3 {
+      margin-bottom: 1rem;
+    }
+
+    main p {
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar(Ima still add to this) -->
+  <nav class="navbar" id="main-navbar">
+      <a href="index.html" style="font-size: 24px; color: rgb(0, 170, 255); text-decoration: none;">Elias website</a>
+
+    <div class="nav-actions">
+
+      <!-- Tornado Icon -->
+       <a href="tornado.html" class="login-btn tornado-link" aria-label="Tornado" data-tooltip="tornado">
+        <span class="material-symbols-outlined">tornado</span>
+      </a>
+
+      <a href="earthquake.html" class="login-btn earthquake-link" aria-label="Earthquake" data-tooltip="earthquake">
+        <span class="material-symbols-outlined">earthquake</span>
+      </a>
+
+       <a href="flood.html" class="login-btn flood-link" aria-label="Flood" data-tooltip="flood">
+        <span class="material-symbols-outlined">flood</span>
+      </a>
+
+      <div class="disaster-menu" id="disaster-menu">
+        <button class="login-btn disaster-menu-button tornado-flashcards-link" type="button" id="disaster-menu-button" aria-label="Flashcards" aria-expanded="false" aria-controls="disaster-dropdown" data-tooltip="Flashcards" onclick="toggleDisasterMenu()">
+          <span class="material-symbols-outlined">style</span>
+        </button>
+        <div class="disaster-dropdown" id="disaster-dropdown">
+          <a href="tornado_flashcards.html"><span class="material-symbols-outlined">tornado</span><span>Tornado</span></a>
+          <a href="earthquake_flashcards.html"><span class="material-symbols-outlined">earthquake</span><span>Earthquake</span></a>
+          <a href="flood_flashcards.html"><span class="material-symbols-outlined">flood</span><span>Flood</span></a>
+        </div>
+      </div>
+
+
+      <!-- Login Icon? -->
+      <button class="login-btn" onclick="showLogin()">
+        <svg width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Login</span>
+      </button>
+
+    </div>
+  </nav>
+  <div id="login-overlay" class="login-overlay" onclick="closeLogin()" aria-hidden="true"></div>
+
+  <aside id="login-screen" class="login-drawer" aria-hidden="true" tabindex="-1">
+    <div class="login-drawer-header">
+      <h2>Sign In</h2>
+      <button class="close-login-btn" type="button" onclick="closeLogin()" aria-label="Close login">&times;</button>
+    </div>
+
+    <form id="login-form" onsubmit="handleConfirm(event)">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="confirm-btn">Confirm</button>
+    </form>
+
+    <div id="confirm-screen" class="hidden" aria-hidden="true" tabindex="-1">
+      <div class="success-badge">Confirmed</div>
+      <h2>Login Confirmed</h2>
+      <p>You have been successfully logged in.</p>
+    </div>
+  </aside>
+
+<main id="home-screen">
+    <article>
+      <header>
+        <h1>Earthquakes</h1>
+      </header>
+
+      <p>An earthquake is a sudden shaking of Earth's surface caused when stored energy is released along a fault or from volcanic activity. Most earthquakes occur near the boundaries of tectonic plates, where plates move, collide, separate, or slide past one another. The point inside Earth where the rupture begins is called the hypocenter, while the point directly above it on the surface is the epicenter.</p>
+
+
+      <a href="#earthquake-safety" class="btn btn-success btn-lg mb-3">
+    View Safety Tips
+</a>
+
+      <section>
+        <h2>Magnitude and intensity</h2>
+        <p>Magnitude describes the energy released at the earthquake's source. Seismologists commonly use moment magnitude, a scale that allows large earthquakes to be compared consistently. Intensity describes the shaking and effects experienced at a particular location; it can vary because of distance from the fault, local soil conditions, building construction, and other factors.</p>
+        <p>Smaller earthquakes happen frequently, while major earthquakes are less common. A magnitude increase of one step represents about 32 times more energy release, although the amount of shaking felt in a community can differ greatly.</p>
+      </section>
+
+      <section>
+       <h2 id="earthquake-safety">Earthquake safety</h2>
+        <p>When shaking begins, use <strong>Drop, Cover, and Hold On</strong>: drop to your hands and knees, take cover under sturdy furniture, and hold on until the shaking stops. Stay away from windows, exterior walls, and heavy objects that could fall. If you are outside, move to an open area away from buildings, trees, and utility lines.</p>
+
+        <h3>Before an earthquake</h3>
+        <p>Identify safe spots in each room, secure tall furniture and heavy objects to walls, and learn how to turn off utilities if officials advise it. Prepare an emergency kit with water, nonperishable food, medications, flashlights, batteries, a battery-powered radio, sturdy shoes, and copies of important documents.</p>
+
+        <h3>During and after an earthquake</h3>
+        <p>Do not run outside or stand in a doorway during strong shaking. If you are in a vehicle, pull over to a safe location away from bridges and overpasses, then stay inside until the shaking stops. Afterward, watch for falling debris, gas leaks, damaged roads, and downed power lines, and expect aftershocks.</p>
+      </section>
+
+      <section>
+        <h2>Warning signs and related hazards</h2>
+        <p>Earthquakes may happen without warning and there is not a reliable way to predict exactly when or where the next major earthquake will occur. Strong shaking can trigger landslides, rockfalls, surface ruptures, fires, and damage to roads or utilities. Coastal earthquakes or underwater faults can also generate tsunamis, so move to higher ground immediately if shaking is strong or if local officials issue a tsunami warning.</p>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleDisasterMenu() {
+      const menu = document.getElementById('disaster-menu');
+      const button = document.getElementById('disaster-menu-button');
+      const isOpen = menu.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    document.addEventListener('click', (event) => {
+      const menu = document.getElementById('disaster-menu');
+      if (!menu.contains(event.target)) {
+        menu.classList.remove('is-open');
+        document.getElementById('disaster-menu-button').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function showLogin() {
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('confirm-screen').classList.add('hidden');
+    document.getElementById('confirm-screen').setAttribute('aria-hidden', 'true');
+
+    document.getElementById('login-overlay').classList.add('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'false');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.focus();
+  }
+
+  function closeLogin() {
+    document.getElementById('login-overlay').classList.remove('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'true');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+    function handleConfirm(event) {
+    event.preventDefault();
+
+    document.getElementById('login-form').classList.add('hidden');
+    const confirmation = document.getElementById('confirm-screen');
+    confirmation.setAttribute('aria-hidden', 'false');
+    confirmation.classList.remove('hidden');
+    confirmation.focus();
+  }
+
+    if (new URLSearchParams(window.location.search).get('login') === 'true') {
+      showLogin();
+    }
+  </script>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Elias's Natural Disaster Information Website.</p>
+  </footer>
+
+</body>
+</html>

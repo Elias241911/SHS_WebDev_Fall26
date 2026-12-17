@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title description">
+  <title id="title">Flooded street</title>
+  <desc id="description">A flooded street with buildings and rain clouds.</desc>
+  <rect width="600" height="360" fill="#93c5fd"/>
+  <rect y="190" width="600" height="170" fill="#38bdf8"/>
+  <g fill="#1e293b">
+    <rect x="40" y="120" width="150" height="150"/>
+    <rect x="410" y="90" width="150" height="180"/>
+  </g>
+  <g fill="#e2e8f0">
+    <rect x="65" y="145" width="35" height="45"/>
+    <rect x="130" y="145" width="35" height="45"/>
+    <rect x="435" y="115" width="35" height="45"/>
+    <rect x="500" y="115" width="35" height="45"/>
+  </g>
+  <g fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round">
+    <path d="M115 80c25-35 55-35 80 0"/>
+    <path d="M405 65c25-35 55-35 80 0"/>
+  </g>
+  <g stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85">
+    <path d="M180 55l-20 45"/>
+    <path d="M260 45l-20 45"/>
+    <path d="M340 55l-20 45"/>
+  </g>
+  <path d="M0 280c80-35 160 35 240 0s160 35 360-5v85H0z" fill="#7dd3fc" opacity=".8"/>
+  <path d="M245 320c35-20 75-20 110 0" fill="none" stroke="#0c4a6e" stroke-width="8" stroke-linecap="round"/>
+</svg>

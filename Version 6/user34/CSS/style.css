@@ -1,0 +1,330 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1e293b;
+      color: rgb(0, 170, 255);
+      padding: 1rem 2rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .login-btn {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      padding: 0.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .material-symbols-outlined {
+      font-size: 24px;
+    }
+
+    /* Page Sections */
+    .container {
+      max-width: 400px;
+      margin: 5rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Form Styling */
+    h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .login-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .login-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(380px, 90vw);
+      height: 100vh;
+      background: white;
+      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.18);
+      padding: 2rem;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.25s ease, visibility 0.25s ease;
+      z-index: 50;
+      text-align: left;
+    }
+
+    .login-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .login-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-drawer-header h2 {
+      margin: 0;
+    }
+
+    .close-login-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .success-badge {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .flashcard-page {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .flashcard-page header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .flashcard-page header h1 {
+      font-size: 1.8rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .flashcard-page header p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    .flashcard-container {
+      width: 100%;
+      max-width: 550px;
+      height: 360px;
+      perspective: 1000px;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+    }
+
+    .flashcard.is-flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .card-front {
+      background-color: #ffffff;
+      border: 2px solid #e2e8f0;
+    }
+
+    .card-front .tag {
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #3b82f6;
+      background: #eff6ff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .card-front h2 {
+      font-size: 1.4rem;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    .card-front .hint {
+      position: absolute;
+      bottom: 1rem;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .card-back {
+      background-color: #1e293b;
+      color: #f8fafc;
+      transform: rotateY(180deg);
+    }
+
+    .card-back p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .card-back img {
+      max-width: 160px;
+      max-height: 160px;
+      border-radius: 8px;
+      margin-top: 1rem;
+      background: #fff;
+      padding: 4px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .controls button {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .controls button:hover:not(:disabled) {
+      background-color: #2563eb;
+    }
+
+    .controls button:disabled {
+      background-color: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .counter {
+      font-weight: 600;
+      color: #475569;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    a.btn-success {
+    background-color: #198754 !important;
+    color: white !important;
+    text-decoration: none !important;
+    border: none;
+}
+
+a.btn-success:hover {
+    background-color: #157347 !important;
+    color: white !important;
+}

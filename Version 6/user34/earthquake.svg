@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title description">
+  <title id="title">Cracked ground during an earthquake</title>
+  <desc id="description">A road with a deep split through it between damaged buildings.</desc>
+  <rect width="600" height="360" fill="#fde68a"/>
+  <rect x="0" y="210" width="600" height="150" fill="#78716c"/>
+  <g fill="#1e293b">
+    <rect x="35" y="95" width="140" height="160"/>
+    <rect x="425" y="75" width="140" height="180"/>
+  </g>
+  <g fill="#fef3c7">
+    <rect x="60" y="125" width="35" height="45"/>
+    <rect x="115" y="125" width="35" height="45"/>
+    <rect x="450" y="105" width="35" height="45"/>
+    <rect x="505" y="105" width="35" height="45"/>
+  </g>
+  <path d="M285 360l35-75-55-45 80-65-30-75" fill="none" stroke="#0f172a" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M320 285l50 25M265 240l-55 20M345 175l55-20" fill="none" stroke="#0f172a" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#dc2626">
+    <circle cx="300" cy="65" r="18"/>
+  </g>
+</svg>

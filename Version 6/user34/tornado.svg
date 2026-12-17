@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title description">
+  <title id="title">Tornado over a field</title>
+  <desc id="description">A dark tornado funnel crossing a green field beneath storm clouds.</desc>
+  <rect width="600" height="360" fill="#93c5fd"/>
+  <rect y="230" width="600" height="130" fill="#86a95b"/>
+  <path d="M0 170c90-65 180-65 270 0s180 65 330 0v-90H0z" fill="#334155"/>
+  <path d="M330 80c-10 35-35 55-28 88 6 28-35 48-15 76 12 17 8 37-10 58h110c-40-32-26-66-52-88-20-17 28-36 15-64-10-21 12-42-20-70z" fill="#1e293b"/>
+  <path d="M320 110c32 20 63 20 95 0M300 155c38 22 76 22 114 0M286 205c42 20 84 20 126 0" fill="none" stroke="#64748b" stroke-width="10"/>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7">
+    <path d="M470 45l-25 50"/>
+    <path d="M510 70l-25 50"/>
+  </g>
+</svg>

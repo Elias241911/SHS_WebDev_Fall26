@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elias's static website ツ</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e293b'/%3E%3Cpath d='M14 42c5-1 7-5 9-10 3-8 8-13 17-13 7 0 12 4 12 10 0 5-4 9-10 9H27c-4 0-7 2-8 5z' fill='%23e2e8f0'/%3E%3Cpath d='M34 34h9l-10 14h8l-16 12 5-15h-8l12-11z' fill='%23f97316'/%3E%3C/svg%3E">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <link rel="stylesheet" href="CSS/style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation Bar statr */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1e293b;
+      color: rgb(0, 170, 255);
+      padding: 1rem 2rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .login-btn {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      padding: 0.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .tornado-link::after,
+    .earthquake-link::after,
+    .flood-link::after,
+    .tornado-flashcards-link::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      right: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      background: #0f172a;
+      color: white;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .tornado-link:hover::after,
+    .tornado-link:focus-visible::after,
+    .earthquake-link:hover::after,
+    .earthquake-link:focus-visible::after,
+    .flood-link:hover::after,
+    .flood-link:focus-visible::after,
+    .tornado-flashcards-link:hover::after,
+    .tornado-flashcards-link:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .disaster-menu {
+      position: relative;
+    }
+
+    .disaster-menu-button {
+      appearance: none;
+    }
+
+    .disaster-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      min-width: 150px;
+      padding: 0.4rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 30;
+    }
+
+    .disaster-menu.is-open .disaster-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .disaster-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .disaster-dropdown a:hover,
+    .disaster-dropdown a:focus-visible {
+      background: #334155;
+      outline: none;
+    }
+
+    .disaster-dropdown .material-symbols-outlined {
+      font-size: 20px;
+    }
+
+    .material-symbols-outlined {
+      font-size: 24px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 5rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .login-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .login-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(380px, 90vw);
+      height: 100vh;
+      background: white;
+      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.18);
+      padding: 2rem;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.25s ease, visibility 0.25s ease;
+      z-index: 50;
+      text-align: left;
+    }
+
+    .login-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .login-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-drawer-header h2 {
+      margin: 0;
+    }
+
+    .close-login-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .success-badge {
+      display: inline-block;
+      background-color: #a5ffc4;
+      color: #1b482c;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .home-screen {
+      width: min(100% - 2rem, 960px);
+      margin: 2rem auto;
+    }
+
+    .home-intro {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .disaster-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .disaster-card {
+      height: 100%;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    }
+
+    .disaster-card-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 760px) {
+      .disaster-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .site-footer {
+      margin-top: auto;
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+    }
+
+    .site-footer p {
+      font-size: 0.9rem;
+    }
+    </style>
+  </head>
+
+<body>
+
+  <nav class="navbar" id="main-navbar">
+    <div class="logo">Elias's website</div>
+
+    <div class="nav-actions">
+
+      <a href="tornado.html" class="login-btn tornado-link" aria-label="Tornado" data-tooltip="tornado">
+        <span class="material-symbols-outlined">tornado</span>
+      </a>
+
+      <a href="earthquake.html" class="login-btn earthquake-link" aria-label="Earthquake" data-tooltip="earthquake">
+        <span class="material-symbols-outlined">earthquake</span>
+      </a>
+
+      <a href="flood.html" class="login-btn flood-link" aria-label="Flood" data-tooltip="flood">
+        <span class="material-symbols-outlined">flood</span>
+      </a>
+
+      <div class="disaster-menu" id="disaster-menu">
+        <button class="login-btn disaster-menu-button tornado-flashcards-link" type="button" id="disaster-menu-button" aria-label="Flashcards" aria-expanded="false" aria-controls="disaster-dropdown" data-tooltip="Flashcards" onclick="toggleDisasterMenu()">
+          <span class="material-symbols-outlined">style</span>
+        </button>
+        <div class="disaster-dropdown" id="disaster-dropdown">
+          <a href="tornado_flashcards.html"><span class="material-symbols-outlined">tornado</span><span>Tornado</span></a>
+          <a href="earthquake_flashcards.html"><span class="material-symbols-outlined">earthquake</span><span>Earthquake</span></a>
+          <a href="flood_flashcards.html"><span class="material-symbols-outlined">flood</span><span>Flood</span></a>
+        </div>
+      </div>
+
+      <button class="login-btn" onclick="showLogin()">
+        <svg width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Login</span>
+      </button>
+
+    </div>
+  </nav>
+
+  <main id="home-screen" class="home-screen">
+    <header class="home-intro">
+      <h1>Welcome</h1>
+      <p>My name is Elias and this is my natural disaster information website.</p>
+    </header>
+
+    <div class="disaster-cards">
+      <article class="card disaster-card">
+        <img src="tornado.svg" class="card-img-top disaster-card-image" alt="Tornado over a field">
+        <div class="card-body d-flex flex-column">
+          <h2 class="card-title h5">Tornado Safety</h2>
+          <p class="card-text">Learn how tornadoes form and what to do before, during, and after severe storms.</p>
+          <a href="tornado.html" class="btn btn-primary mt-auto">View Tornado Safety</a>
+        </div>
+      </article>
+
+      <article class="card disaster-card">
+        <img src="earthquake.svg" class="card-img-top disaster-card-image" alt="Cracked ground during an earthquake">
+        <div class="card-body d-flex flex-column">
+          <h2 class="card-title h5">Earthquake Safety</h2>
+          <p class="card-text">Explore earthquake hazards and practice Drop, Cover, and Hold On.</p>
+          <a href="earthquake.html" class="btn btn-primary mt-auto">View Earthquake Safety</a>
+        </div>
+      </article>
+
+      <article class="card disaster-card">
+        <img src="flood.svg" class="card-img-top disaster-card-image" alt="Flooded street">
+        <div class="card-body d-flex flex-column">
+          <h2 class="card-title h5">Flood Safety</h2>
+          <p class="card-text">Discover flood risks and the safest ways to prepare for rising water.</p>
+          <a href="flood.html" class="btn btn-primary mt-auto">View Flood Safety</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div id="login-overlay" class="login-overlay" onclick="closeLogin()" aria-hidden="true"></div>
+
+  <aside id="login-screen" class="login-drawer" aria-hidden="true" tabindex="-1">
+    <div class="login-drawer-header">
+      <h2>Sign In</h2>
+      <button class="close-login-btn" type="button" onclick="closeLogin()" aria-label="Close login">&times;</button>
+    </div>
+
+    <form id="login-form" onsubmit="handleConfirm(event)">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="confirm-btn">Confirm</button>
+    </form>
+
+    <div id="confirm-screen" class="hidden">
+      <div class="success-badge">Confirmed</div>
+      <h2>Login Confirmed</h2>
+      <p>You have been successfully logged in.</p>
+    </div>
+  </aside>
+
+<script>
+  function showLogin() {
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('confirm-screen').classList.add('hidden');
+    document.getElementById('confirm-screen').setAttribute('aria-hidden', 'true');
+
+    document.getElementById('login-overlay').classList.add('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'false');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.focus();
+  }
+
+  function closeLogin() {
+    document.getElementById('login-overlay').classList.remove('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'true');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeLogin();
+      const menu = document.getElementById('disaster-menu');
+      if (menu) menu.classList.remove('is-open');
+      const menuButton = document.getElementById('disaster-menu-button');
+      if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  function toggleDisasterMenu() {
+    const menu = document.getElementById('disaster-menu');
+    const button = document.getElementById('disaster-menu-button');
+    const isOpen = menu.classList.toggle('is-open');
+    button.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  document.addEventListener('click', (event) => {
+    const menu = document.getElementById('disaster-menu');
+    if (menu && !menu.contains(event.target)) {
+      menu.classList.remove('is-open');
+      document.getElementById('disaster-menu-button').setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const menu = document.getElementById('disaster-menu');
+      if (menu) menu.classList.remove('is-open');
+      const button = document.getElementById('disaster-menu-button');
+      if (button) { button.setAttribute('aria-expanded', 'false'); button.focus(); }
+    }
+  });
+
+  function handleConfirm(event) {
+    event.preventDefault();
+
+    document.getElementById('login-form').classList.add('hidden');
+    document.getElementById('confirm-screen').setAttribute('aria-hidden', 'false');
+    document.getElementById('confirm-screen').classList.remove('hidden');
+    document.getElementById('confirm-screen').focus();
+  }
+
+  if (new URLSearchParams(window.location.search).get('login') === 'true') {
+    showLogin();
+  }
+      </script>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Elias's Natural Disaster Information Website.</p>
+  </footer>
+
+    </body>
+</html>

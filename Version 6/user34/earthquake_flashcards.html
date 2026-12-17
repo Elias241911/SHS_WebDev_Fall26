@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earthquake Flashcards</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=2">
+  <link rel="stylesheet" href="CSS/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hidden { display: none !important; }
+    .nav-actions [data-tooltip] { position: relative; }
+    .nav-actions [data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+      background: #222;
+      color: #fff;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .nav-actions [data-tooltip]:hover::after,
+    .nav-actions [data-tooltip]:focus-visible::after {
+      opacity: 1;
+      visibility: visible;
+    }
+    .disaster-menu { position: relative; }
+    .disaster-menu-button { appearance: none; }
+    .disaster-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      min-width: 150px;
+      padding: 0.4rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 30;
+    }
+    .disaster-menu.is-open .disaster-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .disaster-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .disaster-dropdown a:hover,
+    .disaster-dropdown a:focus-visible {
+      background: #334155;
+      outline: none;
+    }
+    .disaster-dropdown .material-symbols-outlined { font-size: 20px; }
+    .site-footer {
+      margin-top: auto;
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+    }
+    .site-footer p { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="main-navbar">
+    <a href="index.html" style="font-size: 24px; color: rgb(0, 170, 255); text-decoration: none;">Elias website</a>
+    <div class="nav-actions">
+      <a href="tornado.html" class="login-btn" aria-label="Tornado" data-tooltip="tornado">
+        <span class="material-symbols-outlined">tornado</span>
+      </a>
+      <a href="earthquake.html" class="login-btn" aria-label="Earthquake" data-tooltip="earthquake">
+        <span class="material-symbols-outlined">earthquake</span>
+      </a>
+      <a href="flood.html" class="login-btn" aria-label="Flood" data-tooltip="flood">
+        <span class="material-symbols-outlined">flood</span>
+      </a>
+      <div class="disaster-menu" id="disaster-menu">
+        <button class="login-btn disaster-menu-button" type="button" id="disaster-menu-button"
+          aria-label="Flashcards" aria-expanded="false" aria-controls="disaster-dropdown"
+          data-tooltip="Flashcards" onclick="toggleDisasterMenu()">
+          <span class="material-symbols-outlined">style</span>
+        </button>
+        <div class="disaster-dropdown" id="disaster-dropdown">
+          <a href="tornado_flashcards.html"><span class="material-symbols-outlined">tornado</span><span>Tornado</span></a>
+          <a href="earthquake_flashcards.html"><span class="material-symbols-outlined">earthquake</span><span>Earthquake</span></a>
+          <a href="flood_flashcards.html"><span class="material-symbols-outlined">flood</span><span>Flood</span></a>
+        </div>
+      </div>
+      <button class="login-btn" type="button" onclick="showLogin()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Login</span>
+      </button>
+    </div>
+  </nav>
+  <div id="login-overlay" class="login-overlay" onclick="closeLogin()" aria-hidden="true"></div>
+
+  <aside id="login-screen" class="login-drawer" aria-hidden="true" tabindex="-1">
+    <div class="login-drawer-header">
+      <h2>Sign In</h2>
+      <button class="close-login-btn" type="button" onclick="closeLogin()" aria-label="Close login">&times;</button>
+    </div>
+
+    <form id="login-form" onsubmit="handleConfirm(event)">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter your email">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="confirm-btn">Confirm</button>
+    </form>
+
+    <div id="confirm-screen" class="hidden" aria-hidden="true" tabindex="-1">
+      <div class="success-badge">Confirmed</div>
+      <h2>Login Confirmed</h2>
+      <p>You have been successfully logged in.</p>
+    </div>
+  </aside>
+
+<main class="flashcard-page">
+    <header>
+      <h1>Earthquake Safety Flashcards</h1>
+      <p>Click the card to flip between the question and answer</p>
+    </header>
+    <div class="flashcard-container" onclick="flipCard()" role="button" tabindex="0"
+      aria-label="Flashcard. Press Enter or Space to flip." aria-live="polite">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front">
+          <span class="tag" id="card-category">Category</span>
+          <h2 id="card-question">Loading...</h2>
+          <span class="hint">Click to flip &#8635;</span>
+        </div>
+        <div class="card-face card-back">
+          <p id="card-answer">Answer</p>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prev-btn" type="button" onclick="prevCard(event)">&larr; Previous</button>
+      <span class="counter" id="card-counter">1 / 10</span>
+      <button id="next-btn" type="button" onclick="nextCard(event)">Next &rarr;</button>
+    </div>
+  </main>
+
+  <script>
+    const flashcards = [
+      {
+        category: "Earthquake Basics",
+        question: "What is an earthquake?",
+        answer: "A sudden shaking of Earth's surface caused when stored energy is released along a fault or from volcanic activity."
+      },
+      {
+        category: "Plate Boundaries",
+        question: "Where do most earthquakes occur?",
+        answer: "Most occur near tectonic plate boundaries, where plates move, collide, separate, or slide past one another."
+      },
+      {
+        category: "Earthquake Terms",
+        question: "What are the hypocenter and epicenter?",
+        answer: "The hypocenter is the point inside Earth where the rupture begins. The epicenter is the point directly above it on the surface."
+      },
+      {
+        category: "Magnitude",
+        question: "What does earthquake magnitude describe?",
+        answer: "Magnitude describes the energy released at the earthquake's source. Seismologists commonly use moment magnitude for consistent comparisons."
+      },
+      {
+        category: "Magnitude",
+        question: "How much more energy does one magnitude step represent?",
+        answer: "A magnitude increase of one step represents about 32 times more energy release."
+      },
+      {
+        category: "Intensity",
+        question: "What does intensity describe, and why can it differ?",
+        answer: "Intensity describes the shaking and effects at a particular location. It can vary with distance from the fault, local soil, building construction, and other factors."
+      },
+      {
+        category: "During an Earthquake",
+        question: "What is Drop, Cover, and Hold On?",
+        answer: "Drop to your hands and knees, take cover under sturdy furniture, and hold on until the shaking stops."
+      },
+      {
+        category: "Before an Earthquake",
+        question: "How should you prepare before an earthquake?",
+        answer: "Identify safe spots, secure tall furniture and heavy objects to walls, learn utility shutoff procedures, and prepare an emergency kit."
+      },
+      {
+        category: "During an Earthquake",
+        question: "What should you do if shaking begins while outdoors or in a vehicle?",
+        answer: "Outside, move to an open area away from buildings, trees, and utility lines. In a vehicle, pull over safely away from bridges and overpasses and stay inside until shaking stops."
+      },
+      {
+        category: "After an Earthquake",
+        question: "What hazards should you watch for after an earthquake?",
+        answer: "Watch for falling debris, gas leaks, damaged roads, downed power lines, aftershocks, and possible landslides or tsunamis."
+      }
+    ];
+
+    let currentIndex = 0;
+    const cardElement = document.getElementById("flashcard");
+    const categoryEl = document.getElementById("card-category");
+    const questionEl = document.getElementById("card-question");
+    const answerEl = document.getElementById("card-answer");
+    const counterEl = document.getElementById("card-counter");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    function renderCard() {
+      cardElement.classList.remove("is-flipped");
+      setTimeout(() => {
+        const current = flashcards[currentIndex];
+        categoryEl.textContent = current.category;
+        questionEl.textContent = current.question;
+        answerEl.textContent = current.answer;
+        counterEl.textContent = `${currentIndex + 1} / ${flashcards.length}`;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === flashcards.length - 1;
+      }, 150);
+    }
+
+    function flipCard() {
+      cardElement.classList.toggle("is-flipped");
+    }
+
+    function nextCard(event) {
+      if (event) event.stopPropagation();
+      if (currentIndex < flashcards.length - 1) {
+        currentIndex++;
+        renderCard();
+      }
+    }
+
+    function prevCard(event) {
+      if (event) event.stopPropagation();
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCard();
+      }
+    }
+
+    document.querySelector(".flashcard-container").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        flipCard();
+      } else if (event.key === "ArrowRight") {
+        nextCard();
+      } else if (event.key === "ArrowLeft") {
+        prevCard();
+      }
+    });
+
+    function toggleDisasterMenu() {
+      const menu = document.getElementById("disaster-menu");
+      const button = document.getElementById("disaster-menu-button");
+      const isOpen = menu.classList.toggle("is-open");
+      button.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    document.addEventListener("click", (event) => {
+      const menu = document.getElementById("disaster-menu");
+      if (menu && !menu.contains(event.target)) {
+        menu.classList.remove("is-open");
+        document.getElementById("disaster-menu-button").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeLogin();
+      const menu = document.getElementById('disaster-menu');
+      if (menu) menu.classList.remove('is-open');
+      const menuButton = document.getElementById('disaster-menu-button');
+      if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+    function showLogin() {
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('confirm-screen').classList.add('hidden');
+    document.getElementById('confirm-screen').setAttribute('aria-hidden', 'true');
+
+    document.getElementById('login-overlay').classList.add('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'false');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawer.focus();
+  }
+
+  function closeLogin() {
+    document.getElementById('login-overlay').classList.remove('is-open');
+    document.getElementById('login-overlay').setAttribute('aria-hidden', 'true');
+
+    const drawer = document.getElementById('login-screen');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+    function handleConfirm(event) {
+    event.preventDefault();
+
+    document.getElementById('login-form').classList.add('hidden');
+    const confirmation = document.getElementById('confirm-screen');
+    confirmation.setAttribute('aria-hidden', 'false');
+    confirmation.classList.remove('hidden');
+    confirmation.focus();
+  }
+
+    if (new URLSearchParams(window.location.search).get("login") === "true") {
+      showLogin();
+    }
+
+    renderCard();
+  </script>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Elias's Natural Disaster Information Website.</p>
+  </footer>
+</body>
+</html>
